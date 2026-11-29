@@ -1,4 +1,5 @@
 import {
+  FunctionsFetchError,
   isAuthApiError,
   isAuthRetryableFetchError,
   type SupabaseClient,
@@ -29,6 +30,14 @@ function codeFor(error: unknown): AuthErrorCode {
   }
 }
 
+// supabase-js keeps the stored session when its sign-out request fails (e.g.
+// offline) and has no public way to drop it, so this calls the private method.
+// It clears storage and notifies auth listeners. Recheck on supabase-js upgrades.
+async function removeStoredSession(client: SupabaseClient): Promise<void> {
+  const auth = client.auth as unknown as { _removeSession(): Promise<void> };
+  await auth._removeSession();
+}
+
 function toAuthError(error: unknown): AuthError {
   const message = error instanceof Error ? error.message : undefined;
   return new AuthError(codeFor(error), message);
@@ -38,6 +47,8 @@ export interface GoogleAuthProvider {
   /** Returns a Google ID token, or null if the user cancels. */
   getIdToken(): Promise<string | null>;
   signOut(): Promise<void>;
+  /** Removes the app's access to the Google account, if there is one. */
+  revokeAccess(): Promise<void>;
 }
 
 export function createSupabaseAuthRepository(
@@ -80,6 +91,23 @@ export function createSupabaseAuthRepository(
       const { error } = await client.auth.signOut();
       if (error) throw toAuthError(error);
       await google.signOut();
+    },
+
+    async deleteAccount() {
+      // invoke() sends the session's access token, which tells the function who to delete.
+      const { error } = await client.functions.invoke('delete-account');
+      if (error) {
+        throw new AuthError(
+          error instanceof FunctionsFetchError ? 'network' : 'unknown',
+          error.message,
+        );
+      }
+      // The account is gone, so nothing below may fail the deletion.
+      const { error: signOutError } = await client.auth.signOut({
+        scope: 'local',
+      });
+      if (signOutError) await removeStoredSession(client);
+      await google.revokeAccess();
     },
 
     async getCurrentUser() {

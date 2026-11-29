@@ -1,10 +1,12 @@
 import {
   getGoogleIdToken,
+  revokeGoogleAccess,
   signOutOfGoogle,
 } from '@/features/auth/data/api/google-sign-in';
 import { createAsyncStorageGuestModeRepository } from '@/features/auth/data/repositories/async-storage-guest-mode-repository';
 import { createSupabaseAuthRepository } from '@/features/auth/data/repositories/supabase-auth-repository';
 import { makeBrowseAsGuest } from '@/features/auth/domain/useCases/browse-as-guest';
+import { makeDeleteAccount } from '@/features/auth/domain/useCases/delete-account';
 import { makeObserveAuthState } from '@/features/auth/domain/useCases/observe-auth-state';
 import { makeObserveGuestMode } from '@/features/auth/domain/useCases/observe-guest-mode';
 import { makeSendEmailCode } from '@/features/auth/domain/useCases/send-email-code';
@@ -46,6 +48,7 @@ import { supabase } from '@/infrastructure/supabase/client';
 const authRepository = createSupabaseAuthRepository(supabase, {
   getIdToken: getGoogleIdToken,
   signOut: signOutOfGoogle,
+  revokeAccess: revokeGoogleAccess,
 });
 
 const guestModeRepository = createAsyncStorageGuestModeRepository();
@@ -56,6 +59,7 @@ export const authUseCases = {
     verifyEmailCode: makeVerifyEmailCode(authRepository),
     signInWithGoogle: makeSignInWithGoogle(authRepository),
     signOut: makeSignOut(authRepository, guestModeRepository),
+    deleteAccount: makeDeleteAccount(authRepository, guestModeRepository),
     observeAuthState: makeObserveAuthState(authRepository),
     browseAsGuest: makeBrowseAsGuest(guestModeRepository),
     observeGuestMode: makeObserveGuestMode(guestModeRepository),

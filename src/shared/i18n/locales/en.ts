@@ -177,6 +177,14 @@ export const en: Translation = {
       saved: 'Saved',
       invalidPhone: 'Enter a valid phone number',
     },
+    deleteAccount: 'Delete account',
+    deleteAccountSheet: {
+      title: 'Delete your account?',
+      message:
+        "Your profile, cart and wishlist will be permanently deleted. This can't be undone.",
+      confirm: 'Delete account',
+      cancel: 'Cancel',
+    },
     signOutSheet: {
       title: 'Log out?',
       message:

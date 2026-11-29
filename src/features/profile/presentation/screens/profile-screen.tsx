@@ -10,6 +10,7 @@ import {
   profileDisplayName,
   profileInitials,
 } from '@/features/profile/domain/entities/profile';
+import { DeleteAccountSheet } from '@/features/profile/presentation/components/delete-account-sheet';
 import { LanguageSheet } from '@/features/profile/presentation/components/language-sheet';
 import {
   MenuGroup,
@@ -19,7 +20,13 @@ import { ProfileHeader } from '@/features/profile/presentation/components/profil
 import { SignOutSheet } from '@/features/profile/presentation/components/sign-out-sheet';
 import { useProfile } from '@/features/profile/presentation/hooks/use-profile';
 import { useTranslation, type Language } from '@/shared/i18n';
-import { borderWidth, radius, spacing, useColors } from '@/shared/theme';
+import {
+  borderWidth,
+  radius,
+  spacing,
+  touchTarget,
+  useColors,
+} from '@/shared/theme';
 import { ThemedText } from '@/shared/ui';
 
 const appVersion = Constants.expoConfig?.version ?? '';
@@ -35,7 +42,9 @@ export function ProfileScreen({ onEdit, onWishlist }: ProfileScreenProps) {
   const { t, i18n } = useTranslation();
   const { user } = useSession();
   const profile = useProfile(user?.id ?? '');
-  const [sheet, setSheet] = useState<'language' | 'signOut' | null>(null);
+  const [sheet, setSheet] = useState<
+    'language' | 'signOut' | 'deleteAccount' | null
+  >(null);
 
   const shown = profile.data ?? EMPTY_PROFILE;
   const email = user?.email ?? null;
@@ -141,6 +150,21 @@ export function ProfileScreen({ onEdit, onWishlist }: ProfileScreenProps) {
           </ThemedText>
         </Pressable>
 
+        <Pressable
+          accessibilityRole="button"
+          onPress={() => setSheet('deleteAccount')}
+          style={({ pressed }) => ({
+            minHeight: touchTarget,
+            alignItems: 'center',
+            justifyContent: 'center',
+            opacity: pressed ? 0.6 : 1,
+          })}
+        >
+          <ThemedText variant="link" color="textSecondary">
+            {t('profile.deleteAccount')}
+          </ThemedText>
+        </Pressable>
+
         {appVersion !== '' && (
           <ThemedText variant="caption" style={{ textAlign: 'center' }}>
             {t('profile.version', { version: appVersion })}
@@ -154,6 +178,10 @@ export function ProfileScreen({ onEdit, onWishlist }: ProfileScreenProps) {
       />
       <SignOutSheet
         visible={sheet === 'signOut'}
+        onDismiss={() => setSheet(null)}
+      />
+      <DeleteAccountSheet
+        visible={sheet === 'deleteAccount'}
         onDismiss={() => setSheet(null)}
       />
     </SafeAreaView>

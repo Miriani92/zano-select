@@ -7,6 +7,7 @@ export interface AuthRepository {
   verifyEmailCode(email: string, code: string): Promise<User>;
   signInWithGoogle(): Promise<User | null>;
   signOut(): Promise<void>;
+  deleteAccount(): Promise<void>;
   getCurrentUser(): Promise<User | null>;
   onAuthStateChange(listener: AuthStateListener): () => void;
 }

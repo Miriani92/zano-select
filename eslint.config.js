@@ -7,7 +7,8 @@ module.exports = defineConfig([
   expoConfig,
   eslintPluginPrettierRecommended,
   {
-    ignores: ['dist/*'],
+    // Edge Functions run on Deno, not in the app bundle.
+    ignores: ['dist/*', 'supabase/functions/**'],
   },
   {
     rules: {

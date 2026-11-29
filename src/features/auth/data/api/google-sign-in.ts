@@ -74,3 +74,23 @@ export async function signOutOfGoogle(): Promise<void> {
     // Best effort: the Supabase session is what matters.
   }
 }
+
+/**
+ * For account deletion: disconnects the app from the Google account and forgets
+ * it. Loads the SDK itself, since it may be unused since the app was opened.
+ */
+export async function revokeGoogleAccess(): Promise<void> {
+  try {
+    const { GoogleSignin } = await loadSdk();
+    if (!GoogleSignin.hasPreviousSignIn()) return;
+    try {
+      // revokeAccess needs a current Google user, which a restart clears.
+      await GoogleSignin.signInSilently();
+      await GoogleSignin.revokeAccess();
+    } finally {
+      await GoogleSignin.signOut();
+    }
+  } catch {
+    // Best effort: the account is already deleted on our side.
+  }
+}

@@ -176,6 +176,14 @@ export const ka = {
       saved: 'შენახულია',
       invalidPhone: 'შეიყვანე სწორი ტელეფონის ნომერი',
     },
+    deleteAccount: 'ანგარიშის წაშლა',
+    deleteAccountSheet: {
+      title: 'წავშალოთ ანგარიში?',
+      message:
+        'შენი პროფილი, კალათა და სურვილები სამუდამოდ წაიშლება. ამ მოქმედების გაუქმება შეუძლებელია.',
+      confirm: 'ანგარიშის წაშლა',
+      cancel: 'გაუქმება',
+    },
     signOutSheet: {
       title: 'გსურს გასვლა?',
       message:
