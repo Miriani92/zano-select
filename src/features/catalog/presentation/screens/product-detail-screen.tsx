@@ -250,6 +250,7 @@ function ProductContent({
       </ScrollView>
       <AddToCartBar
         loading={isAdding}
+        soldOut={product.soldOut}
         error={addFailed ? t('cart.addError') : undefined}
         onAdd={() => void addToCart()}
       />

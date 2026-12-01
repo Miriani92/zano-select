@@ -18,10 +18,12 @@ export interface CartItemDto {
   size_label: string;
   quantity: number;
   /** Null when the product is no longer visible (taken off sale). */
-  products: (ProductDto & { product_sizes: ProductSizeDto[] }) | null;
+  products:
+    | (ProductDto & { stock: number | null; product_sizes: ProductSizeDto[] })
+    | null;
 }
 
-export const CART_ITEM_COLUMNS = `product_id, size_label, quantity, products(${PRODUCT_COLUMNS}, product_sizes(label, in_stock))`;
+export const CART_ITEM_COLUMNS = `product_id, size_label, quantity, products(${PRODUCT_COLUMNS}, stock, product_sizes(label, in_stock))`;
 
 export function toSizeLabel(size: string | null): string {
   return size ?? ONE_SIZE;
@@ -35,7 +37,7 @@ export function toCartLine(
   if (!dto.products) return null;
   const oneSize = dto.size_label === ONE_SIZE;
   const available = oneSize
-    ? true
+    ? (dto.products.stock ?? 0) > 0
     : (dto.products.product_sizes.find((s) => s.label === dto.size_label)
         ?.in_stock ?? false);
   return {

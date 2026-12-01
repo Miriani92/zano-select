@@ -68,8 +68,8 @@ from (values
 where p.name_en = v.name_en and p.description_en = '';
 
 -- Clothing: XS–XL, shoes: 36–41 (women) / 40–45 (men). One size per product is sold out, to show that state.
-insert into public.product_sizes (product_id, label, in_stock, sort_order)
-select p.id, u.label, u.label <> sizes.sold_out, u.ord::integer
+insert into public.product_sizes (product_id, label, stock, sort_order)
+select p.id, u.label, case when u.label = sizes.sold_out then 0 else 5 end, u.ord::integer
 from public.products p
 join public.categories c on c.id = p.category_id
 cross join lateral (
@@ -88,3 +88,8 @@ cross join lateral (
 cross join lateral unnest(sizes.labels) with ordinality as u(label, ord)
 where c.slug in ('clothing', 'shoes')
 on conflict (product_id, label) do nothing;
+
+-- One-size products (no size rows) keep their quantity on the product.
+update public.products p set stock = 5
+where p.stock is null
+  and not exists (select 1 from public.product_sizes s where s.product_id = p.id);

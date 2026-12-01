@@ -50,6 +50,10 @@ function RootNavigator() {
       </Stack.Protected>
       <Stack.Protected guard={user !== null}>
         <Stack.Screen name="edit-profile" />
+        <Stack.Screen name="checkout" />
+        <Stack.Screen name="order-placed/[id]" />
+        <Stack.Screen name="orders/index" />
+        <Stack.Screen name="orders/[id]" />
       </Stack.Protected>
       <Stack.Protected guard={!user}>
         <Stack.Screen name="(auth)" />

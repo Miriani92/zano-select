@@ -2,7 +2,6 @@ import { Ionicons } from '@expo/vector-icons';
 import { Children, Fragment, type ComponentProps, type ReactNode } from 'react';
 import { Pressable, View } from 'react-native';
 
-import { useTranslation } from '@/shared/i18n';
 import { borderWidth, radius, spacing, useColors } from '@/shared/theme';
 import { ThemedText } from '@/shared/ui';
 
@@ -62,26 +61,17 @@ export interface MenuRowProps {
   label: string;
   /** Shown on the right, e.g. the current language. */
   value?: string;
-  /** Not built yet: shows a "Soon" badge and can't be tapped. */
-  soon?: boolean;
   onPress?: () => void;
 }
 
-export function MenuRow({ icon, label, value, soon, onPress }: MenuRowProps) {
+export function MenuRow({ icon, label, value, onPress }: MenuRowProps) {
   const colors = useColors();
-  const { t } = useTranslation();
-  const tappable = !soon && onPress !== undefined;
+  const tappable = onPress !== undefined;
 
   return (
     <Pressable
       accessibilityRole={tappable ? 'button' : undefined}
-      accessibilityLabel={
-        soon
-          ? `${label}, ${t('profile.soon')}`
-          : value
-            ? `${label}, ${value}`
-            : label
-      }
+      accessibilityLabel={value ? `${label}, ${value}` : label}
       accessibilityState={{ disabled: !tappable }}
       disabled={!tappable}
       onPress={onPress}
@@ -98,29 +88,8 @@ export function MenuRow({ icon, label, value, soon, onPress }: MenuRowProps) {
       <ThemedText variant="label" style={{ flex: 1 }} numberOfLines={1}>
         {label}
       </ThemedText>
-      {soon ? (
-        <View
-          style={{
-            paddingHorizontal: spacing.sm,
-            paddingVertical: spacing.xxs,
-            borderRadius: radius.sm,
-            borderWidth: borderWidth.thin,
-            borderColor: colors.border,
-            backgroundColor: colors.background,
-          }}
-        >
-          <ThemedText variant="caption">{t('profile.soon')}</ThemedText>
-        </View>
-      ) : (
-        <>
-          {value && <ThemedText variant="subhead">{value}</ThemedText>}
-          <Ionicons
-            name="chevron-forward"
-            size={18}
-            color={colors.textSecondary}
-          />
-        </>
-      )}
+      {value && <ThemedText variant="subhead">{value}</ThemedText>}
+      <Ionicons name="chevron-forward" size={18} color={colors.textSecondary} />
     </Pressable>
   );
 }

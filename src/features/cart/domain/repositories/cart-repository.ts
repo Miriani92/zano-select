@@ -12,5 +12,7 @@ export interface CartRepository {
   add(key: CartLineKey, quantity: number): Promise<void>;
   setQuantity(key: CartLineKey, quantity: number): Promise<void>;
   remove(key: CartLineKey): Promise<void>;
+  /** Fetches again and tells every listener, e.g. after an order. */
+  reload(): Promise<void>;
   onChange(listener: CartListener): () => void;
 }

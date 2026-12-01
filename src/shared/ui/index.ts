@@ -19,3 +19,5 @@ export {
 } from './screen-placeholder';
 export { AccentRule } from './accent-rule';
 export { BottomSheet, type BottomSheetProps } from './bottom-sheet';
+export { ScreenHeader, type ScreenHeaderProps } from './screen-header';
+export { Card } from './card';

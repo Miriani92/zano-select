@@ -17,6 +17,7 @@ export default function CartRoute() {
         }
         onStartShopping={() => router.navigate('/catalog')}
         onViewWishlist={() => router.navigate('/wishlist')}
+        onCheckout={() => router.push('/checkout')}
       />
     </SignInGate>
   );

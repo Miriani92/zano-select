@@ -29,3 +29,9 @@ export function makeRemoveFromCart(repository: CartRepository) {
     return repository.remove(key);
   };
 }
+
+export function makeReloadCart(repository: CartRepository) {
+  return function reloadCart(): Promise<void> {
+    return repository.reload();
+  };
+}

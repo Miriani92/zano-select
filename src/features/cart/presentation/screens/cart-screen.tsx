@@ -1,6 +1,5 @@
 import {
   ActivityIndicator,
-  Alert,
   FlatList,
   RefreshControl,
   View,
@@ -21,6 +20,7 @@ export interface CartScreenProps {
   onProduct: (id: string) => void;
   onStartShopping: () => void;
   onViewWishlist: () => void;
+  onCheckout: () => void;
 }
 
 // The signed-in user's cart: lines, summary and a pinned checkout bar.
@@ -28,6 +28,7 @@ export function CartScreen({
   onProduct,
   onStartShopping,
   onViewWishlist,
+  onCheckout,
 }: CartScreenProps) {
   const colors = useColors();
   const { t } = useTranslation();
@@ -121,8 +122,7 @@ export function CartScreen({
           <CheckoutBar
             total={summary.total}
             enabled={summary.availableCount > 0}
-            // Checkout isn't built yet.
-            onCheckout={() => Alert.alert(t('cart.checkoutSoon'))}
+            onCheckout={onCheckout}
           />
         </>
       )}

@@ -6,7 +6,6 @@ export const en: Translation = {
     back: 'Back',
     close: 'Close',
     or: 'or',
-    comingSoon: 'Coming soon',
     genericError: 'Something went wrong. Please try again.',
   },
   tabs: {
@@ -85,6 +84,7 @@ export const en: Translation = {
     soldOut: '{{size}}, sold out',
     description: 'Description',
     addToCart: 'Add to cart',
+    soldOutButton: 'Sold out',
     addedSheet: {
       title: 'Added to cart',
       viewCart: 'View cart ({{count}})',
@@ -115,7 +115,7 @@ export const en: Translation = {
     quantity: 'Quantity',
     decrease: 'Decrease',
     increase: 'Increase',
-    soldOut: 'This size is sold out',
+    soldOut: 'Sold out',
     soldOutNote: "Sold-out items aren't counted in the total.",
     summary: {
       title: 'Order summary',
@@ -126,7 +126,6 @@ export const en: Translation = {
       total: 'Total',
     },
     checkout: 'Checkout',
-    checkoutSoon: 'Checkout is coming soon.',
     empty: {
       title: 'Your cart is empty',
       message: 'Pick a size on a product page and add it to your cart.',
@@ -143,7 +142,6 @@ export const en: Translation = {
     title: 'Profile',
     edit: 'Edit profile',
     noName: 'No name added',
-    soon: 'Soon',
     version: 'Version {{version}}',
     groups: {
       account: 'My account',
@@ -152,11 +150,10 @@ export const en: Translation = {
     },
     rows: {
       orders: 'My orders',
-      addresses: 'Addresses',
       wishlist: 'Wishlist',
       language: 'Language',
+      call: 'Call us',
       contact: 'Contact us',
-      legal: 'Terms & privacy',
     },
     languages: {
       ka: 'ქართული',
@@ -192,6 +189,80 @@ export const en: Translation = {
       confirm: 'Log out',
       cancel: 'Cancel',
     },
+  },
+  checkout: {
+    title: 'Checkout',
+    method: 'Delivery method',
+    contact: 'Contact details',
+    name: 'Full name',
+    city: 'City / village',
+    street: 'Street, building, apartment',
+    courierTime: 'Smart Express · usually within 2 days',
+    note: 'Note (optional)',
+    remember: 'Save my details for next time',
+    payment: 'Payment',
+    transferHint:
+      "You'll see the account number after ordering. You have 3 days to transfer.",
+    freeHint: 'Add {{amount}} more for free delivery',
+    place: 'Place order · {{total}}',
+    required: 'Fill in this field',
+    invalidPhone: 'Enter a Georgian mobile number (5XX XX XX XX)',
+    fixFields: 'Check the highlighted fields',
+    errors: {
+      insufficient_stock:
+        "We don't have that many of some items. Lower the quantity in your cart.",
+      total_changed: 'A price or stock changed. Check the total and try again.',
+      empty_cart: 'There is nothing in your cart to order.',
+      too_many_open_orders:
+        'You already have 3 unconfirmed orders. Please contact us.',
+      unknown: "Couldn't place the order. Check My orders, then try again.",
+    },
+  },
+  orders: {
+    title: 'My orders',
+    empty: 'You have no orders yet.',
+    notFound: 'Order not found.',
+    number: 'Order #{{number}}',
+    quantity: 'Qty {{quantity}}',
+    goods: 'Items',
+    free: 'Free',
+    help: 'To cancel or ask a question, call {{phone}} ({{hours}})',
+    status: {
+      new: 'New',
+      confirmed: 'Confirmed',
+      shipped: 'Shipped',
+      delivered: 'Delivered',
+      cancelled: 'Cancelled',
+    },
+    method: {
+      courier: 'Courier',
+      pickup: 'Store pickup',
+    },
+    payment: {
+      bank_transfer: 'Bank transfer',
+      cash_in_store: 'Cash in store',
+      card_in_store: 'Card in store',
+    },
+    transfer: {
+      recipient: 'Recipient',
+      iban: 'IBAN',
+      amount: 'Amount',
+      reference: 'Reference',
+    },
+    placed: {
+      title: 'Order received',
+      call: "We'll call you to confirm, usually within 1 hour (12 hours at most).",
+      transferNote:
+        'Transfer within 3 days or the order will be cancelled. Delivery usually takes 2 days.',
+      address: 'Pickup address',
+      questions: 'Questions:',
+      viewOrder: 'View order',
+      home: 'Back to home',
+    },
+  },
+  store: {
+    pickupAddress: '58 Nikea Street, Kutaisi',
+    hours: 'Every day 09:00–22:00',
   },
   input: {
     showPassword: 'Show password',

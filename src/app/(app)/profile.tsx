@@ -14,6 +14,7 @@ export default function ProfileRoute() {
       <ProfileScreen
         onEdit={() => router.push('/edit-profile')}
         onWishlist={() => router.navigate('/wishlist')}
+        onOrders={() => router.push('/orders')}
       />
     </SignInGate>
   );

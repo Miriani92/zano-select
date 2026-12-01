@@ -12,6 +12,8 @@ export interface ProductDetail extends Product {
   description: LocalizedText;
   /** In display order; empty for one-size products (bags, accessories). */
   sizes: ProductSize[];
+  /** Nothing left in any size. */
+  soldOut: boolean;
 }
 
 /** One-size products go to the cart without picking a size. */

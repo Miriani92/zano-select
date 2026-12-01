@@ -129,6 +129,10 @@ export function createSupabaseCartRepository(
       );
     },
 
+    async reload() {
+      publish(await fetchLines());
+    },
+
     onChange(listener) {
       listeners.add(listener);
       return () => {

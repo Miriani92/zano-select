@@ -1,7 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
 import Constants from 'expo-constants';
 import { useState } from 'react';
-import { Pressable, ScrollView, View } from 'react-native';
+import { Alert, Linking, Pressable, ScrollView, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { useSession } from '@/features/auth/presentation/components/session-provider';
@@ -19,6 +19,7 @@ import {
 import { ProfileHeader } from '@/features/profile/presentation/components/profile-header';
 import { SignOutSheet } from '@/features/profile/presentation/components/sign-out-sheet';
 import { useProfile } from '@/features/profile/presentation/hooks/use-profile';
+import { SUPPORT } from '@/shared/config/store';
 import { useTranslation, type Language } from '@/shared/i18n';
 import {
   borderWidth,
@@ -31,13 +32,23 @@ import { ThemedText } from '@/shared/ui';
 
 const appVersion = Constants.expoConfig?.version ?? '';
 
+// A device without a phone or mail app shows the address instead.
+function openLink(url: string) {
+  Linking.openURL(url).catch(() => Alert.alert(url.replace(/^\w+:/, '')));
+}
+
 export interface ProfileScreenProps {
   onEdit: () => void;
   onWishlist: () => void;
+  onOrders: () => void;
 }
 
 // Only rendered for a signed-in user (the route wraps it in SignInGate).
-export function ProfileScreen({ onEdit, onWishlist }: ProfileScreenProps) {
+export function ProfileScreen({
+  onEdit,
+  onWishlist,
+  onOrders,
+}: ProfileScreenProps) {
   const colors = useColors();
   const { t, i18n } = useTranslation();
   const { user } = useSession();
@@ -97,11 +108,10 @@ export function ProfileScreen({ onEdit, onWishlist }: ProfileScreenProps) {
         </View>
 
         <MenuGroup title={t('profile.groups.account')}>
-          <MenuRow icon="cube-outline" label={t('profile.rows.orders')} soon />
           <MenuRow
-            icon="location-outline"
-            label={t('profile.rows.addresses')}
-            soon
+            icon="cube-outline"
+            label={t('profile.rows.orders')}
+            onPress={onOrders}
           />
           <MenuRow
             icon="heart-outline"
@@ -120,11 +130,16 @@ export function ProfileScreen({ onEdit, onWishlist }: ProfileScreenProps) {
         </MenuGroup>
 
         <MenuGroup title={t('profile.groups.help')}>
-          <MenuRow icon="mail-outline" label={t('profile.rows.contact')} soon />
           <MenuRow
-            icon="document-text-outline"
-            label={t('profile.rows.legal')}
-            soon
+            icon="call-outline"
+            label={t('profile.rows.call')}
+            value={SUPPORT.phone}
+            onPress={() => openLink(`tel:${SUPPORT.phone}`)}
+          />
+          <MenuRow
+            icon="mail-outline"
+            label={t('profile.rows.contact')}
+            onPress={() => openLink(`mailto:${SUPPORT.email}`)}
           />
         </MenuGroup>
 

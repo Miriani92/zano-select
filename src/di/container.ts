@@ -17,6 +17,7 @@ import { createSupabaseCartRepository } from '@/features/cart/data/repositories/
 import {
   makeAddToCart,
   makeChangeQuantity,
+  makeReloadCart,
   makeRemoveFromCart,
 } from '@/features/cart/domain/useCases/change-cart';
 import { makeObserveCart } from '@/features/cart/domain/useCases/observe-cart';
@@ -35,6 +36,16 @@ import { makeGetHomeFeed } from '@/features/catalog/domain/useCases/get-home-fee
 import { makeGetProductDetail } from '@/features/catalog/domain/useCases/get-product-detail';
 import { makeGetProductsByIds } from '@/features/catalog/domain/useCases/get-products-by-ids';
 import { makeGetRailProducts } from '@/features/catalog/domain/useCases/get-rail-products';
+import { createSupabaseCheckoutRepository } from '@/features/checkout/data/repositories/supabase-checkout-repository';
+import {
+  makeGetSavedDetails,
+  makePlaceOrder,
+} from '@/features/checkout/domain/useCases/place-order';
+import { createSupabaseOrderRepository } from '@/features/orders/data/repositories/supabase-order-repository';
+import {
+  makeGetOrder,
+  makeGetOrders,
+} from '@/features/orders/domain/useCases/get-orders';
 import { createSupabaseProfileRepository } from '@/features/profile/data/repositories/supabase-profile-repository';
 import { makeGetProfile } from '@/features/profile/domain/useCases/get-profile';
 import { makeObserveProfile } from '@/features/profile/domain/useCases/observe-profile';
@@ -104,4 +115,19 @@ export const cartUseCases = {
   addToCart: makeAddToCart(cartRepository),
   changeQuantity: makeChangeQuantity(cartRepository),
   removeFromCart: makeRemoveFromCart(cartRepository),
+  reloadCart: makeReloadCart(cartRepository),
+};
+
+const checkoutRepository = createSupabaseCheckoutRepository(supabase);
+
+export const checkoutUseCases = {
+  getSavedDetails: makeGetSavedDetails(checkoutRepository),
+  placeOrder: makePlaceOrder(checkoutRepository),
+};
+
+const orderRepository = createSupabaseOrderRepository(supabase);
+
+export const orderUseCases = {
+  getOrders: makeGetOrders(orderRepository),
+  getOrder: makeGetOrder(orderRepository),
 };

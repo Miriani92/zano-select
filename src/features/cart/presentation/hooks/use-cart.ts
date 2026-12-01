@@ -85,6 +85,12 @@ export function useCart() {
     isRefreshing,
     retry: () => setAttempt((value) => value + 1),
     refresh,
+    /** Fetches again for every screen showing the cart, without a spinner. */
+    reload: () => {
+      cartUseCases.reloadCart().catch(() => {
+        // The lines already shown stay.
+      });
+    },
     /** Resolves when saved; rejects when the server refused. */
     add: (productId: string, size: string | null) =>
       cartUseCases.addToCart(productId, size),

@@ -9,11 +9,17 @@ export interface AddToCartBarProps {
   loading: boolean;
   /** Shown above the button when the last add failed. */
   error?: string;
+  soldOut: boolean;
   onAdd: () => void;
 }
 
 // Pinned to the bottom of the product screen, above the home indicator.
-export function AddToCartBar({ loading, error, onAdd }: AddToCartBarProps) {
+export function AddToCartBar({
+  loading,
+  error,
+  soldOut,
+  onAdd,
+}: AddToCartBarProps) {
   const colors = useColors();
   const insets = useSafeAreaInsets();
   const { t } = useTranslation();
@@ -41,7 +47,8 @@ export function AddToCartBar({ loading, error, onAdd }: AddToCartBarProps) {
       )}
       <Button
         size="lg"
-        title={t('product.addToCart')}
+        title={soldOut ? t('product.soldOutButton') : t('product.addToCart')}
+        disabled={soldOut}
         loading={loading}
         onPress={onAdd}
       />

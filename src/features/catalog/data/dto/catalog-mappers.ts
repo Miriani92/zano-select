@@ -83,5 +83,9 @@ export function toProductDetail(
       label: size.label,
       inStock: size.in_stock,
     })),
+    soldOut:
+      dto.product_sizes.length > 0
+        ? dto.product_sizes.every((size) => !size.in_stock)
+        : (dto.stock ?? 0) === 0,
   };
 }
