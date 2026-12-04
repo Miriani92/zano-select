@@ -1,7 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
 import Constants from 'expo-constants';
 import { useState } from 'react';
-import { Alert, Linking, Pressable, ScrollView, View } from 'react-native';
+import { Pressable, ScrollView, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { useSession } from '@/features/auth/presentation/components/session-provider';
@@ -19,6 +19,7 @@ import {
 import { ProfileHeader } from '@/features/profile/presentation/components/profile-header';
 import { SignOutSheet } from '@/features/profile/presentation/components/sign-out-sheet';
 import { useProfile } from '@/features/profile/presentation/hooks/use-profile';
+import { legalUrl } from '@/shared/config/legal';
 import { SUPPORT } from '@/shared/config/store';
 import { useTranslation, type Language } from '@/shared/i18n';
 import {
@@ -29,13 +30,9 @@ import {
   useColors,
 } from '@/shared/theme';
 import { ThemedText } from '@/shared/ui';
+import { openLink } from '@/shared/utils/open-link';
 
 const appVersion = Constants.expoConfig?.version ?? '';
-
-// A device without a phone or mail app shows the address instead.
-function openLink(url: string) {
-  Linking.openURL(url).catch(() => Alert.alert(url.replace(/^\w+:/, '')));
-}
 
 export interface ProfileScreenProps {
   onEdit: () => void;
@@ -140,6 +137,20 @@ export function ProfileScreen({
             icon="mail-outline"
             label={t('profile.rows.contact')}
             onPress={() => openLink(`mailto:${SUPPORT.email}`)}
+          />
+          <MenuRow
+            icon="shield-checkmark-outline"
+            label={t('profile.rows.privacy')}
+            onPress={() =>
+              openLink(legalUrl('privacy', i18n.language as Language))
+            }
+          />
+          <MenuRow
+            icon="document-text-outline"
+            label={t('profile.rows.terms')}
+            onPress={() =>
+              openLink(legalUrl('terms', i18n.language as Language))
+            }
           />
         </MenuGroup>
 

@@ -154,6 +154,8 @@ export const en: Translation = {
       language: 'Language',
       call: 'Call us',
       contact: 'Contact us',
+      privacy: 'Privacy Policy',
+      terms: 'Terms of Use',
     },
     languages: {
       ka: 'ქართული',

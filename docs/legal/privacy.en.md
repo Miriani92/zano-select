@@ -1,6 +1,6 @@
 # Zano Outlet — Privacy Policy
 
-Effective date: [date]
+Effective date: 4 December 2026
 
 ## 1. Who processes your data
 

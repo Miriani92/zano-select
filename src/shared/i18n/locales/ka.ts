@@ -153,6 +153,8 @@ export const ka = {
       language: 'ენა',
       call: 'დაგვირეკეთ',
       contact: 'დაგვიკავშირდით',
+      privacy: 'კონფიდენციალურობის პოლიტიკა',
+      terms: 'მოხმარების წესები',
     },
     languages: {
       ka: 'ქართული',

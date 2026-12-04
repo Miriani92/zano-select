@@ -3,9 +3,11 @@ import { Image, Pressable, useColorScheme, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { useSignInWithGoogle } from '@/features/auth/presentation/hooks/use-sign-in-with-google';
-import { Trans, useTranslation } from '@/shared/i18n';
+import { legalUrl, type LegalDocument } from '@/shared/config/legal';
+import { Trans, useTranslation, type Language } from '@/shared/i18n';
 import { borderWidth, fonts, spacing, useColors } from '@/shared/theme';
 import { AccentRule, Button, IconButton, ThemedText } from '@/shared/ui';
+import { openLink } from '@/shared/utils/open-link';
 
 const LOGO_WIDTH = 190;
 const LOGO_HEIGHT = 78;
@@ -27,7 +29,9 @@ export function WelcomeScreen({
 }: WelcomeScreenProps) {
   const colors = useColors();
   const scheme = useColorScheme();
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const openLegal = (document: LegalDocument) =>
+    openLink(legalUrl(document, i18n.language as Language));
   const google = useSignInWithGoogle();
 
   return (
@@ -164,6 +168,8 @@ export function WelcomeScreen({
             components={{
               terms: (
                 <ThemedText
+                  accessibilityRole="link"
+                  onPress={() => openLegal('terms')}
                   variant="caption"
                   color="primary"
                   style={{ fontFamily: fonts.bold }}
@@ -171,6 +177,8 @@ export function WelcomeScreen({
               ),
               privacy: (
                 <ThemedText
+                  accessibilityRole="link"
+                  onPress={() => openLegal('privacy')}
                   variant="caption"
                   color="primary"
                   style={{ fontFamily: fonts.bold }}

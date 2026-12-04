@@ -1,6 +1,6 @@
 # Zano Outlet — Terms of Use
 
-Effective date: [date]
+Effective date: 4 December 2026
 
 ## 1. Seller
 
