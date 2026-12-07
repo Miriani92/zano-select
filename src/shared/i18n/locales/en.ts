@@ -70,6 +70,14 @@ export const en: Translation = {
       show: 'Show ({{count}})',
       showLoading: 'Show',
     },
+    search: {
+      open: 'Search products',
+      placeholder: 'Brand or product name',
+      clear: 'Clear search',
+      scrollTop: 'Scroll to top',
+      moreFromBrand_one: '+{{count}} more from this brand',
+      moreFromBrand_other: '+{{count}} more from this brand',
+    },
     noResults: {
       title: 'Nothing found',
       message:

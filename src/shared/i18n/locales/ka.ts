@@ -70,6 +70,14 @@ export const ka = {
       show: 'ჩვენება ({{count}})',
       showLoading: 'ჩვენება',
     },
+    search: {
+      open: 'პროდუქტის ძებნა',
+      placeholder: 'ბრენდი ან დასახელება',
+      clear: 'ძებნის გასუფთავება',
+      scrollTop: 'ზემოთ ასვლა',
+      moreFromBrand_one: '+{{count}} სხვა ამ ბრენდიდან',
+      moreFromBrand_other: '+{{count}} სხვა ამ ბრენდიდან',
+    },
     noResults: {
       title: 'ვერაფერი მოიძებნა',
       message: 'ამ ფილტრებით პროდუქტი არ არის. სცადე სხვა კატეგორია ან ბრენდი.',

@@ -47,6 +47,7 @@ function RootNavigator() {
       <Stack.Protected guard={user !== null || isGuest} redirectTo="/welcome">
         <Stack.Screen name="(app)" />
         <Stack.Screen name="product/[id]" />
+        <Stack.Screen name="search" />
       </Stack.Protected>
       <Stack.Protected guard={user !== null}>
         <Stack.Screen name="edit-profile" />
