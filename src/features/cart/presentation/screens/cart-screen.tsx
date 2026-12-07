@@ -10,7 +10,7 @@ import { CartEmpty } from '@/features/cart/presentation/components/cart-empty';
 import { CartItem } from '@/features/cart/presentation/components/cart-item';
 import { CartSummary } from '@/features/cart/presentation/components/cart-summary';
 import { CheckoutBar } from '@/features/cart/presentation/components/checkout-bar';
-import { useCart } from '@/features/cart/presentation/hooks/use-cart';
+import { useCart } from '@/features/cart/presentation/components/cart-provider';
 import { LoadError } from '@/features/catalog/presentation/components/load-error';
 import { useTranslation } from '@/shared/i18n';
 import { borderWidth, spacing, useColors } from '@/shared/theme';

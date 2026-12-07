@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useState } from 'react';
 
 import { cartUseCases } from '@/di/container';
 import { useSession } from '@/features/auth/presentation/components/session-provider';
@@ -19,10 +19,10 @@ interface Loaded {
 }
 
 /**
- * The signed-in user's cart, shared by every screen through the repository.
- * Guests get `canAdd: false` and an empty cart.
+ * The signed-in user's cart. Used once, by CartProvider; screens read it with
+ * `useCart`. Guests get `canAdd: false` and an empty cart.
  */
-export function useCart() {
+export function useCartState() {
   const { user } = useSession();
   const userId = user?.id ?? null;
   const [attempt, setAttempt] = useState(0);
@@ -30,7 +30,8 @@ export function useCart() {
   const [isRefreshing, setIsRefreshing] = useState(false);
 
   useEffect(() => {
-    if (!userId) return;
+    if (!user) return;
+    const userId = user.id;
     return cartUseCases.observeCart(
       (lines) => {
         setLoaded({ userId, attempt, lines, failed: false });
@@ -46,7 +47,7 @@ export function useCart() {
         );
       },
     );
-  }, [userId, attempt]);
+  }, [user, attempt]);
 
   // Lines loaded for a previous account never show for the current one.
   const current = userId && loaded?.userId === userId ? loaded : null;
@@ -56,7 +57,7 @@ export function useCart() {
     : current?.failed && current.attempt === attempt
       ? 'error'
       : 'loading';
-  const summary = useMemo(() => cartSummary(lines), [lines]);
+  const summary = cartSummary(lines);
 
   // A fresh subscription reloads from the server; shown lines stay meanwhile.
   function refresh() {

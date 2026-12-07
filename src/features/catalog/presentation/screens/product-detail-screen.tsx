@@ -5,7 +5,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { SignInSheet } from '@/features/auth/presentation/components/sign-in-sheet';
 import { AddedToCartSheet } from '@/features/cart/presentation/components/added-to-cart-sheet';
-import { useCart } from '@/features/cart/presentation/hooks/use-cart';
+import { useCart } from '@/features/cart/presentation/components/cart-provider';
 import { isOnSale } from '@/features/catalog/domain/entities/product';
 import {
   needsSize,

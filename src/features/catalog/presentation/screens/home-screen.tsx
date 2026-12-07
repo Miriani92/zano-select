@@ -2,6 +2,7 @@ import { RefreshControl, ScrollView, useColorScheme, View } from 'react-native';
 import { Image } from 'expo-image';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { CartHeaderButton } from '@/features/cart/presentation/components/cart-header-button';
 import type { Banner } from '@/features/catalog/domain/entities/banner';
 import type { Gender } from '@/features/catalog/domain/entities/gender';
 import type { Rail } from '@/features/catalog/domain/entities/rail';
@@ -67,7 +68,14 @@ export function HomeScreen({
           gap: spacing.lg,
         }}
       >
-        <View style={{ paddingHorizontal: spacing.lg }}>
+        <View
+          style={{
+            flexDirection: 'row',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            paddingHorizontal: spacing.lg,
+          }}
+        >
           <Image
             source={
               scheme === 'dark'
@@ -80,6 +88,7 @@ export function HomeScreen({
             contentPosition="left center"
             style={{ width: LOGO_WIDTH, height: LOGO_HEIGHT }}
           />
+          <CartHeaderButton />
         </View>
 
         {gender && (
