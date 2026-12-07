@@ -1,8 +1,9 @@
 import { Ionicons } from '@expo/vector-icons';
 import { Image } from 'expo-image';
 import { useState } from 'react';
-import { FlatList, useWindowDimensions, View } from 'react-native';
+import { FlatList, Pressable, useWindowDimensions, View } from 'react-native';
 
+import { GalleryViewer } from '@/features/catalog/presentation/components/gallery-viewer';
 import { useTranslation } from '@/shared/i18n';
 import { borderWidth, radius, spacing, useColors } from '@/shared/theme';
 
@@ -21,6 +22,7 @@ export function ProductGallery({ imageUrls }: ProductGalleryProps) {
   const { t } = useTranslation();
   const { width } = useWindowDimensions();
   const [index, setIndex] = useState(0);
+  const [viewerIndex, setViewerIndex] = useState<number | null>(null);
 
   if (imageUrls.length === 0) {
     return (
@@ -62,17 +64,19 @@ export function ProductGallery({ imageUrls }: ProductGalleryProps) {
           setIndex(Math.round(event.nativeEvent.contentOffset.x / width))
         }
         renderItem={({ item, index: position }) => (
-          <Image
-            source={{ uri: item }}
-            contentFit="cover"
-            transition={200}
-            accessibilityRole="image"
-            accessibilityLabel={t('product.photo', {
-              index: position + 1,
-              count: imageUrls.length,
-            })}
-            style={{ width, height: GALLERY_HEIGHT }}
-          />
+          <Pressable onPress={() => setViewerIndex(position)}>
+            <Image
+              source={{ uri: item }}
+              contentFit="cover"
+              transition={200}
+              accessibilityRole="image"
+              accessibilityLabel={t('product.photo', {
+                index: position + 1,
+                count: imageUrls.length,
+              })}
+              style={{ width, height: GALLERY_HEIGHT }}
+            />
+          </Pressable>
         )}
       />
       {imageUrls.length > 1 && (
@@ -102,6 +106,13 @@ export function ProductGallery({ imageUrls }: ProductGalleryProps) {
             />
           ))}
         </View>
+      )}
+      {viewerIndex !== null && (
+        <GalleryViewer
+          imageUrls={imageUrls}
+          initialIndex={viewerIndex}
+          onClose={() => setViewerIndex(null)}
+        />
       )}
     </View>
   );
