@@ -1,3 +1,4 @@
+import { Ionicons } from '@expo/vector-icons';
 import { useState } from 'react';
 import { View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -27,7 +28,7 @@ import { useGenderPreference } from '@/features/catalog/presentation/hooks/use-g
 import { useWishlistHearts } from '@/features/wishlist/presentation/hooks/use-wishlist-hearts';
 import { useTranslation } from '@/shared/i18n';
 import { borderWidth, spacing, useColors } from '@/shared/theme';
-import { ThemedText } from '@/shared/ui';
+import { IconButton, ThemedText } from '@/shared/ui';
 
 export interface CatalogScreenProps {
   /**
@@ -35,6 +36,7 @@ export interface CatalogScreenProps {
    * changes on every request, so the same category can be asked for again.
    */
   categoryRequest?: { slug: string; requestKey: string };
+  onSearch: () => void;
   onSignIn: () => void;
   onProduct: (id: string) => void;
 }
@@ -44,6 +46,7 @@ type Sheet = 'none' | 'filter' | 'sort';
 // Every product of one gender in a 2-column grid, with category, brand and sort.
 export function CatalogScreen({
   categoryRequest,
+  onSearch,
   onSignIn,
   onProduct,
 }: CatalogScreenProps) {
@@ -110,13 +113,24 @@ export function CatalogScreen({
           borderBottomColor: colors.border,
         }}
       >
-        <ThemedText
-          variant="title"
-          accessibilityRole="header"
-          style={{ paddingHorizontal: spacing.lg }}
+        <View
+          style={{
+            flexDirection: 'row',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            paddingHorizontal: spacing.lg,
+          }}
         >
-          {t('catalog.title')}
-        </ThemedText>
+          <ThemedText variant="title" accessibilityRole="header">
+            {t('catalog.title')}
+          </ThemedText>
+          <IconButton
+            accessibilityLabel={t('catalog.search.open')}
+            onPress={onSearch}
+          >
+            <Ionicons name="search-outline" size={22} color={colors.text} />
+          </IconButton>
+        </View>
         {gender && (
           <View style={{ paddingHorizontal: spacing.lg }}>
             <GenderSwitch value={gender} onChange={setGender} />

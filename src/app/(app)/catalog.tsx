@@ -16,6 +16,7 @@ export default function CatalogRoute() {
           ? { slug: category, requestKey: `${category}:${at}` }
           : undefined
       }
+      onSearch={() => router.push('/search')}
       onSignIn={() => router.push('/welcome')}
       onProduct={(id) =>
         router.push({ pathname: '/product/[id]', params: { id } })
