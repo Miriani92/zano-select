@@ -6,6 +6,7 @@ import {
   SessionProvider,
   useSession,
 } from '@/features/auth/presentation/components/session-provider';
+import { CartProvider } from '@/features/cart/presentation/components/cart-provider';
 import { restoreLanguage } from '@/shared/i18n';
 import { fontAssets } from '@/shared/theme';
 // import AsyncStorage from '@react-native-async-storage/async-storage';
@@ -15,7 +16,9 @@ void SplashScreen.preventAutoHideAsync();
 export default function RootLayout() {
   return (
     <SessionProvider>
-      <RootNavigator />
+      <CartProvider>
+        <RootNavigator />
+      </CartProvider>
     </SessionProvider>
   );
 }

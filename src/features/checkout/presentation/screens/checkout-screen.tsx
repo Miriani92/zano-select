@@ -12,7 +12,7 @@ import {
   cartSummary,
   type CartSummary,
 } from '@/features/cart/domain/entities/cart-summary';
-import { useCart } from '@/features/cart/presentation/hooks/use-cart';
+import { useCart } from '@/features/cart/presentation/components/cart-provider';
 import { LoadError } from '@/features/catalog/presentation/components/load-error';
 import {
   deliveryFee,

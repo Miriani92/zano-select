@@ -3,7 +3,7 @@ import { Tabs } from 'expo-router';
 import type { ComponentProps } from 'react';
 import type { ColorValue } from 'react-native';
 
-import { useCart } from '@/features/cart/presentation/hooks/use-cart';
+import { useCart } from '@/features/cart/presentation/components/cart-provider';
 import { useTranslation } from '@/shared/i18n';
 import { fonts, useColors } from '@/shared/theme';
 
