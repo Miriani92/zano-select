@@ -55,7 +55,7 @@ ${source
 }
 
 mkdirSync(OUT, { recursive: true });
-for (const name of ['privacy', 'terms']) {
+for (const name of ['privacy', 'terms', 'delete-account']) {
   for (const lang of ['ka', 'en']) {
     writeFileSync(new URL(`${name}-${lang}.html`, OUT), page(lang, name));
   }
