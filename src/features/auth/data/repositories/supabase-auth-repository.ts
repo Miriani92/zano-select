@@ -11,6 +11,7 @@ import {
   type AuthErrorCode,
 } from '@/features/auth/domain/entities/auth-error';
 import type { AuthRepository } from '@/features/auth/domain/repositories/auth-repository';
+import { REVIEW_EMAIL } from '@/shared/config/review';
 
 function codeFor(error: unknown): AuthErrorCode {
   if (isAuthRetryableFetchError(error)) return 'network';
@@ -18,6 +19,7 @@ function codeFor(error: unknown): AuthErrorCode {
 
   switch (error.code) {
     case 'otp_expired':
+    case 'invalid_credentials': // wrong review-account password
       return 'invalidCode';
     case 'email_address_invalid':
     case 'validation_failed':
@@ -69,6 +71,7 @@ export function createSupabaseAuthRepository(
     },
 
     async sendEmailCode(email) {
+      if (email === REVIEW_EMAIL) return;
       const { error } = await client.auth.signInWithOtp({
         email,
         options: { shouldCreateUser: true },
@@ -77,11 +80,10 @@ export function createSupabaseAuthRepository(
     },
 
     async verifyEmailCode(email, code) {
-      const { data, error } = await client.auth.verifyOtp({
-        email,
-        token: code,
-        type: 'email',
-      });
+      const { data, error } =
+        email === REVIEW_EMAIL
+          ? await client.auth.signInWithPassword({ email, password: code })
+          : await client.auth.verifyOtp({ email, token: code, type: 'email' });
       if (error) throw toAuthError(error);
       if (!data.user) throw new AuthError('unknown', 'No user after verify');
       return toUser(data.user);
