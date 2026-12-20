@@ -14,8 +14,8 @@ import {
 import { AddToCartBar } from '@/features/catalog/presentation/components/add-to-cart-bar';
 import { LoadError } from '@/features/catalog/presentation/components/load-error';
 import {
-  GALLERY_HEIGHT,
   ProductGallery,
+  useGalleryHeight,
 } from '@/features/catalog/presentation/components/product-gallery';
 import { ProductUnavailable } from '@/features/catalog/presentation/components/product-unavailable';
 import { SizePicker } from '@/features/catalog/presentation/components/size-picker';
@@ -49,6 +49,7 @@ export function ProductDetailScreen({
   const insets = useSafeAreaInsets();
   const { t } = useTranslation();
   const product = useProductDetail(productId);
+  const galleryHeight = useGalleryHeight();
   const hearts = useWishlistHearts(onSignIn);
 
   const isUnavailable = product.status === 'ready' && product.data === null;
@@ -56,7 +57,7 @@ export function ProductDetailScreen({
   return (
     <View style={{ flex: 1, backgroundColor: colors.background }}>
       {product.status === 'loading' && (
-        <ProductDetailSkeleton galleryHeight={GALLERY_HEIGHT} />
+        <ProductDetailSkeleton galleryHeight={galleryHeight} />
       )}
       {product.status === 'error' && (
         <View style={{ flex: 1, justifyContent: 'center' }}>
